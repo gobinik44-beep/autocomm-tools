@@ -1,0 +1,28 @@
+# AutoCommerce Free Operator Calculators & Zero-SaaS Business Toolkits
+
+[![Live 24/7 Tools](https://img.shields.io/badge/Live_Tools-Open_Free_Suite-00E5A0?style=for-the-badge)](https://gobinik44-beep.github.io/autocomm-tools/)
+[![Whop Storefront](https://img.shields.io/badge/Whop-30%25_OFF_LAUNCH30-6366F1?style=for-the-badge)](https://whop.com/autocommerce-digital/)
+[![Affiliate Program](https://img.shields.io/badge/Affiliates-Earn_50%25_Per_Sale-F59E0B?style=for-the-badge)](https://whop.com/autocommerce-digital/)
+
+Four standalone, **zero-dependency, offline-first HTML/JS calculators** built for e-commerce sellers, crypto traders, freelance/AI agencies, and n8n automation engineers. No sign-up, no trackers, instant CSV/JSON export.
+
+## Try All 4 Tools Free in Your Browser (24/7 Live)
+
+| Tool | Best For | Live Free App | Full Commercial ZIP Kit (`LAUNCH30` = 30% OFF) |
+| :--- | :--- | :--- | :--- |
+| **E-Commerce & Etsy/Whop Profit OS** | Compare Etsy vs Whop vs Stripe vs Crypto fees, ROAS & breakeven units | [Launch Calculator](https://gobinik44-beep.github.io/autocomm-tools/tools/ecommerce-profit-os.html) | [Get Full Bundle ($29 → $20.30)](https://whop.com/checkout/plan_nHHvnsjU3cQl3) |
+| **Crypto Position Sizing & Risk Desk** | Fractional Kelly criterion, R-multiple, stop-loss & drawdown terminal | [Launch Calculator](https://gobinik44-beep.github.io/autocomm-tools/tools/crypto-risk-desk.html) | [Get Full Bundle ($39 → $27.30)](https://whop.com/checkout/plan_GGIlZc7yjpCar) |
+| **Freelancer & AI Agency Client OS** | Value-based retainer quotes, printable HTML/PDF invoices & CRM | [Launch Calculator](https://gobinik44-beep.github.io/autocomm-tools/tools/agency-client-os.html) | [Get Full Bundle ($34 → $23.80)](https://whop.com/checkout/plan_52QffMLDw81fd) |
+| **AI & LLM Token Economics Vault** | Model LLM token costs, daily agent runs & 3 production n8n workflows | [Launch Calculator](https://gobinik44-beep.github.io/autocomm-tools/tools/ai-automation-vault.html) | [Get Full Bundle ($49 → $34.30)](https://whop.com/checkout/plan_cSFkqJ5EhpSuR) |
+
+![AutoCommerce Vault Cover](assets/ai-automation-vault-cover.png)
+
+## What Is Inside Every Commercial ZIP Bundle?
+- Standalone **offline HTML/JS source app** (host locally or customize for clients)
+- Structured **CSV + JSON templates** ready for Notion, Google Sheets, Excel & Airtable
+- Import-ready **n8n automation workflow (`workflow.n8n.json`)**
+- Operator quick-start playbook (`GUIDE.md` + `README.html`) & **commercial single-operator license**
+
+## Free Starter Pack & 50% Affiliate Program
+- **Join Free ($0):** [AutoCommerce Free Starter Suite on Whop](https://whop.com/checkout/plan_Kw0zjlkJghu6X)
+- **Earn 50% Commission:** Share any free calculator or checkout link via [Whop Affiliates](https://whop.com/autocommerce-digital/) and keep **50% of every sale**.
