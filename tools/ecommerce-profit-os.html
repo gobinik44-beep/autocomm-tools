@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce & Digital Store Profit OS — Interactive App</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #243047; --text: #edf2f7; --muted: #94a3b8; --accent: #00E5A0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 28px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .badge { background: rgba(255,255,255,0.06); border: 1px solid var(--accent); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    h2 { margin: 0 0 14px; font-size: 1.05rem; color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+    input { background: #0a0e16; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px; font-size: 0.95rem; }
+    .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    button { background: var(--accent); color: #041014; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+    button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+    .kpi { background: #0c121d; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi span { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .kpi strong { font-size: 1.1rem; color: var(--accent); }
+    .pos { color: #34d399; font-weight: 700; }
+    .neg { color: #fb7185; font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 0.85rem; }
+    .chip { background: #0c121d; border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; color: var(--text); }
+    .invoice-box { margin-top: 14px; background: #0c121d; border: 1px solid var(--border); border-radius: 10px; padding: 14px; line-height: 1.6; }
+  </style>
+  <meta name="description" content="Free interactive E-Commerce &amp; Digital Store Profit OS. Interactive margin, ROAS, fee-comparison &amp; breakeven simulator + Notion/Sheets templates + n8n alert workflow.">
+  <meta property="og:title" content="Free Tool: E-Commerce &amp; Digital Store Profit OS">
+  <meta property="og:description" content="Interactive margin, ROAS, fee-comparison &amp; breakeven simulator + Notion/Sheets templates + n8n alert workflow.">
+  <meta property="og:image" content="https://gobinik44-beep.github.io/autocommerce-tools/assets/ecommerce-profit-os-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<div style="background:linear-gradient(90deg,#0f172a,#0b2a24);border-bottom:1px solid #00e5a0;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-family:system-ui,sans-serif;">
+  <div style="color:#f1f5f9;font-size:0.9rem;">
+    <a href="../index.html" style="color:#00e5a0;font-weight:800;text-decoration:none;">&larr; All Free Tools</a>
+    &nbsp;|&nbsp; <strong>Want the Full Offline ZIP + Notion/Excel CSV + n8n Workflow?</strong>
+    <span style="color:#fbbf24;font-weight:700;">Use code LAUNCH30 for 30% OFF</span>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a href="https://whop.com/checkout/plan_nHHvnsjU3cQl3" target="_blank" rel="noopener" style="background:#00e5a0;color:#041014;padding:8px 14px;border-radius:8px;font-weight:800;text-decoration:none;font-size:0.86rem;">Get Full Bundle ($29) &rarr;</a>
+    <a href="https://whop.com/checkout/plan_Kw0zjlkJghu6X" target="_blank" rel="noopener" style="border:1px solid #334155;color:#e2e8f0;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none;font-size:0.86rem;">Join Free Vault</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>E-Commerce & Digital Store Profit OS</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:0.9rem;">Interactive margin, ROAS, fee-comparison & breakeven simulator + Notion/Sheets templates + n8n alert workflow.</p>
+      </div>
+      <span class="badge">Offline-First Commercial App v1.0</span>
+    </header>
+    
+    <section class="grid">
+      <div class="card">
+        <h2>Unit Economics Inputs</h2>
+        <div class="form-grid">
+          <label>Product Price ($)<input id="price" type="number" value="39" step="0.5" min="1"></label>
+          <label>Unit COGS / Delivery ($)<input id="cogs" type="number" value="3.50" step="0.25" min="0"></label>
+          <label>Ad Spend / CAC ($)<input id="cac" type="number" value="6.00" step="0.5" min="0"></label>
+          <label>Monthly Units Sold<input id="units" type="number" value="180" step="10" min="1"></label>
+          <label>Refund Rate (%)<input id="refund" type="number" value="2.0" step="0.5" min="0" max="50"></label>
+          <label>Fixed Monthly Ops ($)<input id="fixed" type="number" value="120" step="10" min="0"></label>
+        </div>
+        <div class="actions">
+          <button id="saveSnap">Save Scenario</button>
+          <button id="exportCsv" class="secondary">Export Comparison CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Multi-Rail Net Profit Comparison</h2>
+        <table>
+          <thead>
+            <tr><th>Sales Rail</th><th>Fee Formula</th><th>Fee / Unit</th><th>Net Margin</th><th>Monthly Net</th></tr>
+          </thead>
+          <tbody id="railTable"></tbody>
+        </table>
+        <div class="kpi-row" id="kpiRow"></div>
+      </div>
+    </section>
+    <section class="card" style="margin-top:20px;">
+      <h2>Saved Scenarios</h2>
+      <div id="scenarios" class="chips">No saved scenarios yet. Click "Save Scenario" to benchmark configurations.</div>
+    </section>
+    <script>
+      const RAILS = [
+        { name: "Etsy Standard", formula: "6.5% + 3% + $0.45", calc: p => p * 0.095 + 0.45 },
+        { name: "Whop + Crypto Payout", formula: "3% + 5% payout + $1/batch", calc: p => p * 0.08 + 0.05 },
+        { name: "Creem.io -> Polygon USDC", formula: "3.9% + $0.40 + 2% USDC", calc: p => p * 0.059 + 0.40 },
+        { name: "Direct Store + NOWPayments", formula: "0.5% crypto gateway", calc: p => p * 0.005 },
+        { name: "Nostr Shopstr / BTCPay", formula: "0% platform fee", calc: p => 0.0 }
+      ];
+      let lastRows = [];
+      function recompute() {
+        const price = Number(document.getElementById("price").value) || 0;
+        const cogs = Number(document.getElementById("cogs").value) || 0;
+        const cac = Number(document.getElementById("cac").value) || 0;
+        const units = Number(document.getElementById("units").value) || 0;
+        const refund = (Number(document.getElementById("refund").value) || 0) / 100;
+        const fixed = Number(document.getElementById("fixed").value) || 0;
+        const effectiveRev = price * (1 - refund);
+        const tbody = document.getElementById("railTable");
+        tbody.innerHTML = "";
+        lastRows = [];
+        let best = null;
+        RAILS.forEach(rail => {
+          const fee = rail.calc(price);
+          const unitNet = effectiveRev - cogs - cac - fee;
+          const monthlyNet = unitNet * units - fixed;
+          const marginPct = price > 0 ? (unitNet / price) * 100 : 0;
+          const row = { rail: rail.name, formula: rail.formula, fee: fee.toFixed(2), marginPct: marginPct.toFixed(1), monthlyNet: monthlyNet.toFixed(2) };
+          lastRows.push(row);
+          if (!best || monthlyNet > best.monthlyNet) best = { name: rail.name, monthlyNet, unitNet };
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><strong>${row.rail}</strong></td><td>${row.formula}</td><td>$${row.fee}</td><td>${row.marginPct}%</td><td class="${monthlyNet >= 0 ? 'pos' : 'neg'}">$${Number(row.monthlyNet).toLocaleString()}</td>`;
+          tbody.appendChild(tr);
+        });
+        const breakeven = best && best.unitNet > 0 ? Math.ceil(fixed / best.unitNet) : "N/A";
+        const gross = price * units;
+        document.getElementById("kpiRow").innerHTML = `
+          <div class="kpi"><span>Gross Revenue</span><strong>$${gross.toLocaleString()}</strong></div>
+          <div class="kpi"><span>Best Rail</span><strong>${best ? best.name : '-'}</strong></div>
+          <div class="kpi"><span>Best Monthly Net</span><strong>$${best ? best.monthlyNet.toFixed(0) : 0}</strong></div>
+          <div class="kpi"><span>Breakeven Units</span><strong>${breakeven}</strong></div>
+        `;
+      }
+      function renderScenarios() {
+        const list = JSON.parse(localStorage.getItem("ecom_os_scenarios") || "[]");
+        const box = document.getElementById("scenarios");
+        if (!list.length) return;
+        box.innerHTML = list.map(s => `<div class="chip">${s.ts} | $${s.price} x ${s.units}u | Best Net: $${s.bestNet}</div>`).join("");
+      }
+      document.querySelectorAll("input").forEach(el => el.addEventListener("input", recompute));
+      document.getElementById("saveSnap").addEventListener("click", () => {
+        const list = JSON.parse(localStorage.getItem("ecom_os_scenarios") || "[]");
+        const bestNet = Math.max(...lastRows.map(r => Number(r.monthlyNet))).toFixed(2);
+        list.unshift({ ts: new Date().toLocaleTimeString(), price: document.getElementById("price").value, units: document.getElementById("units").value, bestNet });
+        localStorage.setItem("ecom_os_scenarios", JSON.stringify(list.slice(0, 8)));
+        renderScenarios();
+      });
+      document.getElementById("exportCsv").addEventListener("click", () => {
+        const lines = ["rail,formula,fee_usd,margin_pct,monthly_net_usd", ...lastRows.map(r => `"${r.rail}","${r.formula}",${r.fee},${r.marginPct},${r.monthlyNet}`)];
+        const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "ecommerce-rail-comparison.csv";
+        a.click();
+      });
+      recompute();
+      renderScenarios();
+    </script>
+
+  </div>
+</body>
+</html>

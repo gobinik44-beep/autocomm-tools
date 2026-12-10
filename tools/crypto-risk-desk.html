@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Position Sizing & Risk Desk — Interactive App</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #243047; --text: #edf2f7; --muted: #94a3b8; --accent: #38BDF8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 28px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .badge { background: rgba(255,255,255,0.06); border: 1px solid var(--accent); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    h2 { margin: 0 0 14px; font-size: 1.05rem; color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+    input { background: #0a0e16; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px; font-size: 0.95rem; }
+    .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    button { background: var(--accent); color: #041014; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+    button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+    .kpi { background: #0c121d; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi span { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .kpi strong { font-size: 1.1rem; color: var(--accent); }
+    .pos { color: #34d399; font-weight: 700; }
+    .neg { color: #fb7185; font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 0.85rem; }
+    .chip { background: #0c121d; border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; color: var(--text); }
+    .invoice-box { margin-top: 14px; background: #0c121d; border: 1px solid var(--border); border-radius: 10px; padding: 14px; line-height: 1.6; }
+  </style>
+  <meta name="description" content="Free interactive Crypto Position Sizing &amp; Risk Desk. Offline Kelly criterion, R-multiple, liquidation &amp; drawdown control terminal + trade journal &amp; n8n webhook logger.">
+  <meta property="og:title" content="Free Tool: Crypto Position Sizing &amp; Risk Desk">
+  <meta property="og:description" content="Offline Kelly criterion, R-multiple, liquidation &amp; drawdown control terminal + trade journal &amp; n8n webhook logger.">
+  <meta property="og:image" content="https://gobinik44-beep.github.io/autocommerce-tools/assets/crypto-risk-desk-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<div style="background:linear-gradient(90deg,#0f172a,#0b2a24);border-bottom:1px solid #00e5a0;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-family:system-ui,sans-serif;">
+  <div style="color:#f1f5f9;font-size:0.9rem;">
+    <a href="../index.html" style="color:#00e5a0;font-weight:800;text-decoration:none;">&larr; All Free Tools</a>
+    &nbsp;|&nbsp; <strong>Want the Full Offline ZIP + Notion/Excel CSV + n8n Workflow?</strong>
+    <span style="color:#fbbf24;font-weight:700;">Use code LAUNCH30 for 30% OFF</span>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a href="https://whop.com/checkout/plan_GGIlZc7yjpCar" target="_blank" rel="noopener" style="background:#00e5a0;color:#041014;padding:8px 14px;border-radius:8px;font-weight:800;text-decoration:none;font-size:0.86rem;">Get Full Bundle ($39) &rarr;</a>
+    <a href="https://whop.com/checkout/plan_Kw0zjlkJghu6X" target="_blank" rel="noopener" style="border:1px solid #334155;color:#e2e8f0;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none;font-size:0.86rem;">Join Free Vault</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Crypto Position Sizing & Risk Desk</h1>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:0.9rem;">Offline Kelly criterion, R-multiple, liquidation & drawdown control terminal + trade journal & n8n webhook logger.</p>
+      </div>
+      <span class="badge">Offline-First Commercial App v1.0</span>
+    </header>
+    
+    <section class="grid">
+      <div class="card">
+        <h2>Trade Risk & Kelly Parameters</h2>
+        <div class="form-grid">
+          <label>Account Equity ($)<input id="equity" type="number" value="25000" step="500" min="100"></label>
+          <label>Risk Per Trade (%)<input id="riskPct" type="number" value="1.5" step="0.25" min="0.1" max="20"></label>
+          <label>Entry Price ($)<input id="entry" type="number" value="95000" step="100" min="0.0001"></label>
+          <label>Stop Loss Price ($)<input id="stop" type="number" value="92150" step="100" min="0.0001"></label>
+          <label>Take Profit Price ($)<input id="target" type="number" value="103550" step="100" min="0.0001"></label>
+          <label>Historical Win Rate (%)<input id="winRate" type="number" value="48" step="1" min="1" max="99"></label>
+        </div>
+        <div class="actions">
+          <button id="logTrade">Log Setup to Journal</button>
+          <button id="exportJournal" class="secondary">Export Journal CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Position Sizing & Expectancy Output</h2>
+        <div class="kpi-row" id="riskKpis"></div>
+        <table style="margin-top:16px;">
+          <thead><tr><th>Metric</th><th>Calculated Value</th><th>Desk Guardrail</th></tr></thead>
+          <tbody id="riskTable"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" style="margin-top:20px;">
+      <h2>Session Trade Journal</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Entry</th><th>Stop</th><th>Target</th><th>Position ($)</th><th>R:R</th></tr></thead>
+        <tbody id="journalBody"></tbody>
+      </table>
+    </section>
+    <script>
+      let currentSetup = {};
+      function computeRisk() {
+        const equity = Number(document.getElementById("equity").value) || 0;
+        const riskPct = Number(document.getElementById("riskPct").value) || 0;
+        const entry = Number(document.getElementById("entry").value) || 0;
+        const stop = Number(document.getElementById("stop").value) || 0;
+        const target = Number(document.getElementById("target").value) || 0;
+        const winRate = (Number(document.getElementById("winRate").value) || 0) / 100;
+        const riskDollars = equity * (riskPct / 100);
+        const stopDist = Math.abs(entry - stop);
+        const stopPct = entry > 0 ? (stopDist / entry) * 100 : 0;
+        const positionNotional = stopPct > 0 ? riskDollars / (stopPct / 100) : 0;
+        const leverage = equity > 0 ? positionNotional / equity : 0;
+        const rewardDist = Math.abs(target - entry);
+        const rr = stopDist > 0 ? rewardDist / stopDist : 0;
+        const fullKelly = rr > 0 ? (winRate - (1 - winRate) / rr) * 100 : 0;
+        const quarterKelly = Math.max(0, fullKelly * 0.25);
+        const evR = winRate * rr - (1 - winRate);
+        currentSetup = { entry, stop, target, positionNotional: positionNotional.toFixed(2), rr: rr.toFixed(2) };
+        document.getElementById("riskKpis").innerHTML = `
+          <div class="kpi"><span>Max Risk ($)</span><strong>$${riskDollars.toFixed(2)}</strong></div>
+          <div class="kpi"><span>Position Size</span><strong>$${positionNotional.toFixed(0)}</strong></div>
+          <div class="kpi"><span>Effective Leverage</span><strong>${leverage.toFixed(2)}x</strong></div>
+          <div class="kpi"><span>Reward / Risk</span><strong>${rr.toFixed(2)}R</strong></div>
+        `;
+        document.getElementById("riskTable").innerHTML = `
+          <tr><td>Stop Distance</td><td>${stopPct.toFixed(2)}%</td><td>${stopPct <= 5 ? "Healthy stop buffer" : "Wide stop - verify liquidity"}</td></tr>
+          <tr><td>Expected Value (EV)</td><td class="${evR >= 0 ? 'pos' : 'neg'}">${evR.toFixed(3)} R / trade</td><td>${evR > 0 ? "Positive mathematical edge" : "Negative EV - reject trade"}</td></tr>
+          <tr><td>Full Kelly Fraction</td><td>${fullKelly.toFixed(2)}%</td><td>Never exceed full Kelly</td></tr>
+          <tr><td>Recommended 1/4 Kelly</td><td>${quarterKelly.toFixed(2)}%</td><td>${riskPct <= quarterKelly ? "Within optimal desk cap" : "Reduce risk % to stay below 1/4 Kelly"}</td></tr>
+        `;
+      }
+      function renderJournal() {
+        const rows = JSON.parse(localStorage.getItem("crypto_risk_journal") || "[]");
+        document.getElementById("journalBody").innerHTML = rows.map(r => `<tr><td>${r.ts}</td><td>$${r.entry}</td><td>$${r.stop}</td><td>$${r.target}</td><td>$${r.positionNotional}</td><td>${r.rr}R</td></tr>`).join("");
+      }
+      document.querySelectorAll("input").forEach(el => el.addEventListener("input", computeRisk));
+      document.getElementById("logTrade").addEventListener("click", () => {
+        const rows = JSON.parse(localStorage.getItem("crypto_risk_journal") || "[]");
+        rows.unshift({ ts: new Date().toLocaleTimeString(), ...currentSetup });
+        localStorage.setItem("crypto_risk_journal", JSON.stringify(rows.slice(0, 20)));
+        renderJournal();
+      });
+      document.getElementById("exportJournal").addEventListener("click", () => {
+        const rows = JSON.parse(localStorage.getItem("crypto_risk_journal") || "[]");
+        const lines = ["time,entry,stop,target,position_usd,rr", ...rows.map(r => `${r.ts},${r.entry},${r.stop},${r.target},${r.positionNotional},${r.rr}`)];
+        const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "crypto-risk-journal.csv";
+        a.click();
+      });
+      computeRisk();
+      renderJournal();
+    </script>
+
+  </div>
+</body>
+</html>
