@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://gobinik44-beep.github.io/autocommerce-tools/sitemap.xml
+Sitemap: https://gobinik44-beep.github.io/autocomm-tools/sitemap.xml
